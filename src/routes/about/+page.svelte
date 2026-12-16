@@ -8,7 +8,7 @@
 		ProgressBar,
 		HexGrid,
 		CommandLine
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	const initLog = [
 		{ type: 'input' as const, text: 'cat /etc/sentinel/mission.brief' },

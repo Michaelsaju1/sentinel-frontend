@@ -1,6 +1,6 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
 import type { PageServerLoad } from './$types';
-import { apiFetch } from '$lib/server/api';
+import { apiFetch } from '#lib/server/api.ts';
 import { error } from '@sveltejs/kit';
 
 interface LabelerStats {

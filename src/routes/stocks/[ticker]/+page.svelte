@@ -9,8 +9,8 @@
 		ThreatMeter,
 		RadarScan,
 		LabelerToggle
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	interface Claim {
 		tweet_id: number;
@@ -29,9 +29,9 @@
 	let { data } = $props();
 
 	const ticker = $derived(data.ticker);
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 	const feed = $derived(data.feed);
-	const stats = $derived(data.stats);
+	const stats = $derived(data.tickerStats);
 
 	const claims: Claim[] = $derived(feed?.claims ?? []);
 	const totalClaims = $derived(stats?.total_claims ?? 0);

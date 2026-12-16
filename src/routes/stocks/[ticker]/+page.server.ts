@@ -1,6 +1,6 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
 import type { PageServerLoad } from './$types';
-import { apiFetch } from '$lib/server/api';
+import { apiFetch } from '#lib/server/api.ts';
 import { error } from '@sveltejs/kit';
 
 interface StockFeed {
@@ -37,7 +37,7 @@ export const load: PageServerLoad = async ({ fetch, params, url }) => {
 			apiFetch<StockFeed>(`/api/stocks/${params.ticker}/feed?limit=50&labels=${labels}`, fetch),
 			apiFetch<StockStats>(`/api/stocks/${params.ticker}/stats?labels=${labels}`, fetch)
 		]);
-		return { feed, stats, ticker: params.ticker, labels };
+		return { feed, tickerStats: stats, ticker: params.ticker, labels };
 	} catch {
 		error(404, `Ticker ${params.ticker} not found`);
 	}

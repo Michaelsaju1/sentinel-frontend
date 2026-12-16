@@ -1,8 +1,8 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
-import { env } from '$env/dynamic/private';
+import { API_URL } from '$app/env/private';
 
 function getApiBase(): string {
-	return env.API_URL || 'http://localhost:5000';
+	return API_URL || 'http://localhost:5000';
 }
 
 export function getApiUrl(path: string): string {

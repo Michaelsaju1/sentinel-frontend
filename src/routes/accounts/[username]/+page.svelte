@@ -8,8 +8,8 @@
 		StatsCard,
 		LabelerToggle,
 		ClaimPopup
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	let { data } = $props();
 
@@ -25,7 +25,7 @@
 
 	const account = $derived(data.account);
 	const claims: Claim[] = $derived(account?.claims ?? []);
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 
 	// Get the active labeler stats
 	const activeStats = $derived.by(() => {

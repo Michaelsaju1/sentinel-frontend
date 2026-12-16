@@ -1,6 +1,6 @@
 <script lang="ts">
 	// This file was developed with the assistance of Claude Code and Opus 4.6.
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import CommandLine from './CommandLine.svelte';
 
 	let {

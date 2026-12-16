@@ -1,7 +1,6 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { apiPost } from '$lib/server/api';
+import { apiPost } from '#lib/server/api.ts';
 
 interface PredictResponse {
 	label: string;
@@ -28,8 +27,8 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 
 	try {
 		const result = await apiPost<PredictResponse>('/api/predict', body, fetch);
-		return json(result);
+		return Response.json(result);
 	} catch (e) {
-		return json({ error: 'Prediction failed' }, { status: 502 });
+		return Response.json({ error: 'Prediction failed' }, { status: 502 });
 	}
 };

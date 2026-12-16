@@ -1,7 +1,6 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { apiFetch } from '$lib/server/api';
+import { apiFetch } from '#lib/server/api.ts';
 
 interface Feed {
 	claims: Record<string, unknown>[];
@@ -19,8 +18,8 @@ export const GET: RequestHandler = async ({ url, fetch }) => {
 
 	try {
 		const result = await apiFetch<Feed>(query, fetch);
-		return json(result);
+		return Response.json(result);
 	} catch {
-		return json({ claims: [], count: 0 }, { status: 502 });
+		return Response.json({ claims: [], count: 0 }, { status: 502 });
 	}
 };

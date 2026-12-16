@@ -4,8 +4,8 @@
 		HUDPanel,
 		Badge,
 		LabelerToggle
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	interface LabelerStats {
 		total_claims: number;
@@ -26,7 +26,7 @@
 
 	const grifters: LeaderboardAccount[] = $derived(data.grifters ?? []);
 	const signal: LeaderboardAccount[] = $derived(data.signal ?? []);
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 
 	function getStats(account: LeaderboardAccount): LabelerStats {
 		return currentLabels === 'improved' ? account.improved : account.naive;

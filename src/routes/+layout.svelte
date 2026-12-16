@@ -1,10 +1,10 @@
 <script lang="ts">
 	// This file was developed with the assistance of Claude Code and Opus 4.6.
 	import './layout.css';
-	import { browser } from '$app/environment';
-	import favicon from '$lib/assets/favicon.svg';
-	import { NavBar } from '$lib/components/layout';
-	import { Footer } from '$lib/components/layout';
+	import { browser } from '$app/env';
+	import favicon from '#lib/assets/favicon.svg';
+	import { NavBar } from '#lib/components/layout/index.ts';
+	import { Footer } from '#lib/components/layout/index.ts';
 	import {
 		ScanlineOverlay,
 		BootSequence,
@@ -12,7 +12,7 @@
 		GlitchText,
 		TypewriterText,
 		TerminalOverlay
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data, children } = $props();
 

@@ -1,13 +1,8 @@
 // This file was developed with the assistance of Claude Code and Opus 4.6.
 import type { LayoutServerLoad } from './$types';
-import { apiFetch } from '$lib/server/api';
+import { apiFetch } from '#lib/server/api.ts';
 
-interface Stats {
-	total_claims: number;
-	label_distribution: Record<string, number>;
-	top_tickers: { ticker: string; count: number }[];
-	most_exaggerated_users: { username: string; count: number }[];
-}
+type Stats = NonNullable<App.PageData['stats']>;
 
 export const load: LayoutServerLoad = async ({ fetch, url }) => {
 	const labels = url.searchParams.get('labels') ?? 'naive';

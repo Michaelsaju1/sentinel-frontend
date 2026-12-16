@@ -5,8 +5,8 @@
 		Badge,
 		ThreatMeter,
 		LabelerToggle
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	interface LabelerStats {
 		total_claims: number;
@@ -31,7 +31,7 @@
 	let { data } = $props();
 
 	const accounts: Account[] = $derived(data.accounts ?? []);
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 
 	// Get the active labeler stats for an account
 	function getStats(a: Account): LabelerStats {

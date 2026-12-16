@@ -1,20 +1,20 @@
 <script lang="ts">
 	// This file was developed with the assistance of Claude Code and Opus 4.6.
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 
 	let currentLabels = $derived(
-		($page.url.searchParams.get('labels') as 'naive' | 'improved') ?? 'naive'
+		(page.url.searchParams.get('labels') as 'naive' | 'improved') ?? 'naive'
 	);
 
 	function setLabeler(labeler: 'naive' | 'improved') {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		if (labeler === 'naive') {
 			url.searchParams.delete('labels');
 		} else {
 			url.searchParams.set('labels', labeler);
 		}
-		goto(url.toString(), { replaceState: true, invalidateAll: true });
+		goto(url.toString(), { replace: true, refreshAll: true });
 	}
 </script>
 

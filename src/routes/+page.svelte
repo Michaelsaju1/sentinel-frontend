@@ -12,7 +12,7 @@
 		ProgressBar,
 		Badge,
 		CountUp
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data } = $props();
 

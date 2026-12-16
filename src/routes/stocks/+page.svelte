@@ -9,8 +9,8 @@
 		AlertBanner,
 		ProgressBar,
 		LabelerToggle
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	let { data } = $props();
 
@@ -19,7 +19,7 @@
 	const accuracyByTicker = $derived(stats?.accuracy_by_ticker ?? []);
 	const totalClaims = $derived(stats?.total_claims ?? 0);
 	const exaggerated = $derived(stats?.label_distribution?.exaggerated ?? 0);
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 
 	// Stock universe table
 	const stockColumns = [

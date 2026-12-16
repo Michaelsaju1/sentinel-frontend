@@ -11,12 +11,12 @@
 		StatsCard,
 		ClaimPopup,
 		LabelerToggle
-	} from '$lib/components/ui';
-	import { page } from '$app/stores';
+	} from '#lib/components/ui/index.ts';
+	import { page } from '$app/state';
 
 	let { data } = $props();
 
-	const currentLabels = $derived($page.url.searchParams.get('labels') ?? 'naive');
+	const currentLabels = $derived(page.url.searchParams.get('labels') ?? 'naive');
 
 	const stats = $derived(data.stats);
 	const totalClaims = $derived(stats?.total_claims ?? 0);
